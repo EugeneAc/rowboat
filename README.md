@@ -141,6 +141,12 @@ Examples: Exa (web search), Twitter/X, ElevenLabs (voice), Slack, Linear/Jira, G
 - No proprietary formats or hosted lock-in
 - You can inspect, edit, back up, or delete everything at any time
 
+## Vault location
+
+- By default, Rowboat stores workspace data in `~/.rowboat/`.
+- You can override the workspace path via `ROWBOAT_WORKDIR` (absolute or relative path).
+- Markdown knowledge files live in `<workdir>/knowledge/` (for default path: `~/.rowboat/knowledge/`).
+
 ---
 <div align="center">
 
