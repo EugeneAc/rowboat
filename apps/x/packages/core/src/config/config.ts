@@ -4,7 +4,12 @@ import { homedir } from "os";
 import { fileURLToPath } from "url";
 
 // Resolve app root relative to compiled file location (dist/...)
-export const WorkDir = path.join(homedir(), ".rowboat");
+const DEFAULT_WORK_DIR = path.join(homedir(), ".rowboat");
+const ENV_WORK_DIR = process.env.ROWBOAT_WORKDIR?.trim();
+
+export const WorkDir = ENV_WORK_DIR
+    ? path.resolve(ENV_WORK_DIR)
+    : DEFAULT_WORK_DIR;
 
 // Get the directory of this file (for locating bundled assets)
 const __filename = fileURLToPath(import.meta.url);
